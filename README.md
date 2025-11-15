@@ -57,4 +57,4 @@ Scatterplot of solar radiation vs. log1p(ozone) with a loess smoother, indicatin
 
 ## Poster
 
-![ENV221 poster](figs/ENV221-2255737-Xiyao%20Chen.png)
+![ENV221 poster](figs/ENV221-2255737-Xiyao%20Chen.png) [Download poster](figs/ENV221-2255737-Xiyao%20Chen.pptx)
