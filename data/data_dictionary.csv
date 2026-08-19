@@ -1,0 +1,9 @@
+variable,unit_or_type,description
+Ozone,ppb,Mean ozone concentration from 13:00 to 15:00 at Roosevelt Island
+Solar.R,Langley,Solar radiation from 08:00 to 12:00 at Central Park
+Wind,mph,Average wind speed at 07:00 and 10:00 at LaGuardia Airport
+Temp,degrees Fahrenheit,Daily maximum temperature at LaGuardia Airport
+Month,ordered category,Month from May to September
+Day,integer,Day of month
+log_Ozone,log1p ppb,Natural log of one plus the ozone concentration
+*_outlier,logical,IQR-based flag retained for sensitivity checking; observations are not removed

@@ -4,3 +4,9 @@
 .httr-oauth
 .DS_Store
 .quarto
+Thumbs.db
+*.docx
+*.pptx
+*.pdf
+*.m4a
+*2255737*

@@ -1,0 +1,7 @@
+"metric","value"
+"temperature_change_percent_per_fahrenheit",4.86958774899451
+"wind_change_percent_per_mph",-3.53018074775063
+"weather_model_adjusted_r_squared",0.548247206750586
+"month_anova_p_value",3.83648712040234e-11
+"temperature_wind_interaction_p_value",0.0141714873519924
+"solar_quadratic_term_p_value",0.00991187842879471
