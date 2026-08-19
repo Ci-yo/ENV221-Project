@@ -8,5 +8,6 @@ Thumbs.db
 *.docx
 *.pptx
 *.pdf
+!showcase/ENV221-Poster.pdf
 *.m4a
 *2255737*

@@ -13,7 +13,9 @@ required_files <- c(
   "figs/ozone-weather-lab.svg",
   "figs/Q1_monthly_ozone_boxplot.png",
   "figs/Q2_temp_logOzone_wind.png",
-  "figs/Q3_solar_logOzone_teal.png"
+  "figs/Q3_solar_logOzone_teal.png",
+  "showcase/ENV221-Poster.pdf",
+  "showcase/ENV221-Poster-preview.png"
 )
 
 missing_files <- required_files[!file.exists(file.path(project_root, required_files))]
@@ -36,6 +38,7 @@ stopifnot(nrow(key_findings) == 6, all(is.finite(key_findings$value)))
 tracked_scope <- list.files(".", recursive = TRUE, all.files = TRUE)
 private_patterns <- "2255737|Xiyao Chen|\\.(docx|pptx|pdf|m4a|RData|Rhistory)$"
 private_matches <- grep(private_patterns, tracked_scope, ignore.case = TRUE, value = TRUE)
+private_matches <- setdiff(private_matches, "showcase/ENV221-Poster.pdf")
 private_matches <- private_matches[!grepl("^\\.git/", private_matches)]
 private_matches <- private_matches[!grepl("(^|/)(\\.RData|\\.Rhistory)$|^\\.Rproj.user/", private_matches)]
 if (length(private_matches) > 0) {

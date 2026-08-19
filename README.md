@@ -11,6 +11,12 @@
 
 </div>
 
+## Poster showcase
+
+[![ENV221 ozone research poster](showcase/ENV221-Poster-preview.png)](showcase/ENV221-Poster.pdf)
+
+The one-page poster condenses the full project into a visual route through the research questions, statistical workflow, weather effects and environmental interpretation. **[Open the full-size poster (PDF)](showcase/ENV221-Poster.pdf).**
+
 ## The weather recipe
 
 Ground-level ozone does not arrive with a single ingredient. Heat, weak ventilation and sunlight work together, while the seasonal clock quietly changes the background conditions. This project turns the classic `airquality` dataset into a small environmental data story: **when is the atmosphere most primed for high ozone?**
@@ -77,6 +83,7 @@ The analysis regenerates the cleaned dataset, model summaries and figures. If `g
 ├── data/           source data, cleaned data and data dictionary
 ├── results/        model metrics and key findings
 ├── figs/           project visuals
+├── showcase/       full research poster and GitHub preview
 └── scripts/        lightweight repository validation
 ```
 
