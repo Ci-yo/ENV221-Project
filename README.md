@@ -2,7 +2,7 @@
 
 ![Ozone Weather Lab banner](figs/ozone-weather-lab.svg)
 
-[![Repository checks](https://github.com/Ci-yo/ENV221-Project/actions/workflows/repository-check.yml/badge.svg)](https://github.com/Ci-yo/ENV221-Project/actions/workflows/repository-check.yml)
+[![Repository checks](https://github.com/Ci-yo/ENV221_Ozone_Weather/actions/workflows/repository-check.yml/badge.svg)](https://github.com/Ci-yo/ENV221_Ozone_Weather/actions/workflows/repository-check.yml)
 ![R](https://img.shields.io/badge/analysis-R-276DC3?logo=r&logoColor=white)
 ![Observations](https://img.shields.io/badge/daily_observations-153-00A6A6)
 ![Study window](https://img.shields.io/badge/May–September-1973-F59E0B)
@@ -10,6 +10,74 @@
 **A compact investigation of when New York City's summer weather becomes ozone-friendly.**
 
 </div>
+
+## Step-by-step guide
+
+### 1. Prepare your computer and get the files
+
+Use [R](https://cran.r-project.org/) (R 4.4 or later recommended).
+RStudio is optional. Check `Rscript --version` in your terminal. Install [Git](https://git-scm.com/downloads) to use the commands below.
+Run them in a **terminal** (PowerShell on Windows; Terminal on macOS/Linux):
+
+```bash
+git clone https://github.com/Ci-yo/ENV221_Ozone_Weather.git
+cd ENV221_Ozone_Weather
+```
+
+Alternatively, use **Code → Download ZIP**, extract it, and open a terminal in
+the extracted folder. All commands below start in the folder containing
+`README.md`. A second run replaces the generated outputs named below.
+
+### 2. Install the plotting dependency
+
+In the **R console**, run once:
+
+```r
+install.packages("ggplot2", repos = "https://cloud.r-project.org")
+```
+
+The source [`data/airquality.csv`](data/airquality.csv) is included. It contains
+153 daily records with `Ozone`, `Solar.R`, `Wind`, `Temp`, `Month` and `Day`.
+No API key or external dataset download is required.
+
+### 3. Run the analysis from the repository root
+
+In your **terminal**:
+
+```bash
+Rscript R/Analysis_airquality.R
+```
+
+Alternatively, open `ENV221 Project.Rproj` in RStudio and run
+`source("R/Analysis_airquality.R")` in the R console.
+The script audits missingness, imputes within-month medians, fits the models,
+and regenerates the three PNG figures.
+
+### 4. Read the outputs and check completion
+
+| Output | What to inspect |
+|---|---|
+| [`data/air_final.csv`](data/air_final.csv) | Imputed values, outlier flags and transformed ozone. |
+| [`results/missingness.csv`](results/missingness.csv) | Missing counts before imputation. |
+| [`results/model_coefficients.csv`](results/model_coefficients.csv) | Weather, interaction and solar model coefficients. |
+| [`results/key_findings.csv`](results/key_findings.csv) | Adjusted R² and the reported comparisons. |
+| [`figs/`](figs/) | `Q1_monthly_ozone_boxplot.png`, `Q2_temp_logOzone_wind.png`, `Q3_solar_logOzone_teal.png`. |
+
+```bash
+Rscript scripts/validate_repository.R
+```
+
+A complete plotting run reports `ENV221 analysis complete`. The coefficients
+describe associations after imputation; they do not estimate causal effects.
+
+### 5. Troubleshooting
+
+| Symptom | Action |
+|---|---|
+| `Rscript` is not recognised | Add the R installation's `bin` folder to PATH, then open a new terminal. |
+| An input file cannot be found | Return to the repository root; keep the checked-in folder structure. |
+| Tables update but figures do not | Install `ggplot2` in the same R library used by `Rscript`, then rerun. The script otherwise skips plotting with a warning. |
+| Individual jittered points move between runs | Their horizontal jitter is visual; compare model tables for numerical reproducibility. |
 
 ## Poster showcase
 
@@ -59,22 +127,6 @@ flowchart LR
 ```
 
 Missing ozone values are especially concentrated in June, so the imputed analysis is best read as an exploratory case study. IQR flags are retained as information—extreme observations are **not silently removed**.
-
-## Run the project
-
-```r
-install.packages("ggplot2")
-source("R/Analysis_airquality.R")
-```
-
-From a terminal:
-
-```bash
-Rscript R/Analysis_airquality.R
-Rscript scripts/validate_repository.R
-```
-
-The analysis regenerates the cleaned dataset, model summaries and figures. If `ggplot2` is unavailable, the data and statistical results are still produced and the plotting step is skipped with a warning.
 
 ## Repository map
 
